@@ -65,7 +65,7 @@ ISBN か書名で本を探し、星・感想・写真でレビューを書いて
 
 ## その他
 
-- [kanban](https://github.com/y0408e0301-star/kanban) — かんばん式タスク管理アプリの要件定義・設計の文書（文書のみ）
+- [kanban](https://github.com/y0408e0301-star/kanban) — kadai を作る前の段階で書いた、かんばん式タスク管理アプリの要件定義・設計の文書（文書のみ）
 
 ## よく使う技術
 
