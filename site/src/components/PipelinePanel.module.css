@@ -1,0 +1,194 @@
+.panel {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, rgb(20 23 34 / 0.92), rgb(12 14 21 / 0.92));
+  box-shadow:
+    0 30px 80px -20px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(255 255 255 / 0.02) inset;
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* 枠の外側の光 */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--gradient);
+  filter: blur(28px);
+  opacity: 0.25;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.75rem;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  padding: 16px 16px 14px;
+}
+
+.pr {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prBadge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgb(74 222 128 / 0.12);
+  border: 1px solid rgb(74 222 128 / 0.35);
+  color: var(--ok);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 18px 7.5em 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  transition:
+    background 0.3s,
+    opacity 0.3s;
+}
+
+.jobName {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.jobDetail {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queued {
+  opacity: 0.4;
+}
+
+.running {
+  background: rgb(251 191 36 / 0.07);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.queued .icon {
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+}
+
+.running .icon {
+  border: 2px solid rgb(251 191 36 / 0.25);
+  border-top-color: #fbbf24;
+  animation: spin 0.8s linear infinite;
+}
+
+.done .icon {
+  background: var(--ok);
+}
+
+.done .icon::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2.5px;
+  width: 4px;
+  height: 8px;
+  border: solid #07080d;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.summary {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.summaryDone {
+  background: rgb(74 222 128 / 0.08);
+  border-color: rgb(74 222 128 / 0.3);
+  color: var(--ok);
+}
+
+.caption {
+  padding: 0 16px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 420px) {
+  .job {
+    grid-template-columns: 18px 1fr;
+  }
+
+  .jobDetail {
+    grid-column: 2;
+    font-size: 0.72rem;
+  }
+}

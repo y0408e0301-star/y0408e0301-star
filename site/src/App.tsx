@@ -34,13 +34,19 @@ export default function App() {
       </button>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link to="/" className={styles.brand}>
-            ポートフォリオ
+          <Link to="/" className={styles.brand} aria-label="ポートフォリオのトップ">
+            <span className={styles.logo} aria-hidden="true">
+              {'</>'}
+            </span>
+            <span className={styles.brandText}>portfolio</span>
           </Link>
           <nav aria-label="サイト内">
             <ul className={styles.nav}>
               <li>
                 <Link to="/#apps">アプリ</Link>
+              </li>
+              <li>
+                <Link to="/#quality">品質</Link>
               </li>
               <li>
                 <Link to="/#process">進め方</Link>
@@ -49,7 +55,9 @@ export default function App() {
                 <Link to="/#skills">技術</Link>
               </li>
               <li>
-                <a href={GITHUB_PROFILE}>GitHub</a>
+                <a href={GITHUB_PROFILE} className={styles.navGithub}>
+                  GitHub
+                </a>
               </li>
             </ul>
           </nav>
@@ -63,9 +71,9 @@ export default function App() {
         </Routes>
       </main>
       <footer className={styles.footer}>
-        <p>
-          このサイトのソースコード：
-          <a href={`${GITHUB_PROFILE}/y0408e0301-star/tree/main/site`}>y0408e0301-star/site</a>
+        <p className={styles.footerInner}>
+          <span>Built with React 19 · TypeScript · Vite · GitHub Pages</span>
+          <a href={`${GITHUB_PROFILE}/y0408e0301-star/tree/main/site`}>このサイトのソースコード</a>
         </p>
       </footer>
     </div>

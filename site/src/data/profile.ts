@@ -1,16 +1,16 @@
 // トップに出す紹介・数字・進め方・技術。数字は各アプリの検収書から取る（出典は FIGURES_SOURCE）
 
 export type Figure = {
-  value: string
+  value: number
   unit: string
   label: string
 }
 
 export const FIGURES: Figure[] = [
-  { value: '5', unit: 'つ', label: '作ったアプリ' },
-  { value: '3', unit: 'つ', label: '要件定義から受け入れ（検収）まで終えたアプリ' },
-  { value: '2,619', unit: '件', label: '自動テスト（API・画面）' },
-  { value: '336', unit: '件', label: 'E2E テスト（7 つのブラウザ環境）' },
+  { value: 5, unit: 'つ', label: '作ったアプリ' },
+  { value: 3, unit: 'つ', label: '要件定義から受け入れ（検収）まで終えたアプリ' },
+  { value: 2619, unit: '件', label: '自動テスト（API・画面）' },
+  { value: 336, unit: '件', label: 'E2E テスト（7 つのブラウザ環境）' },
 ]
 
 export const FIGURES_SOURCE =
@@ -69,6 +69,32 @@ export const SKILLS: SkillGroup[] = [
   { area: 'データベース', items: ['PostgreSQL', 'MySQL', 'Prisma'] },
   { area: 'インフラ', items: ['AWS（CloudFront・ALB・ECS Fargate・EC2・RDS・S3・Secrets Manager）', 'Terraform', 'Docker'] },
   { area: 'テスト・CI', items: ['JUnit 5', 'Testcontainers', 'Vitest', 'Testing Library', 'Playwright', 'k6', 'GitHub Actions'] },
+]
+
+/** ヒーローの下を流れる技術の名前（飾り） */
+export const MARQUEE = [
+  'Java 21',
+  'Spring Boot 4',
+  'Spring Security',
+  'WebSocket / STOMP',
+  'React 19',
+  'TypeScript',
+  'Vite',
+  'Next.js 16',
+  'PostgreSQL 17',
+  'MySQL 8.4',
+  'Flyway',
+  'Prisma',
+  'Terraform',
+  'AWS ECS Fargate',
+  'CloudFront',
+  'RDS',
+  'S3',
+  'GitHub Actions',
+  'Playwright',
+  'Testcontainers',
+  'k6',
+  'Docker',
 ]
 
 export const GITHUB_PROFILE = 'https://github.com/y0408e0301-star'

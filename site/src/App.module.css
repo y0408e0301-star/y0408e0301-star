@@ -1,5 +1,7 @@
 .layout {
   min-height: 100vh;
+  /* 背景のにじみ（画面より広く置く飾り）で横スクロールが出ないようにする */
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
 }
@@ -11,9 +13,9 @@
   z-index: 20;
   padding: 8px 12px;
   border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-text);
+  border-radius: 8px;
+  background: #a5b4fc;
+  color: #0b0d14;
   font: inherit;
   cursor: pointer;
 }
@@ -26,15 +28,15 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: rgb(7 8 13 / 0.7);
+  backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--border);
 }
 
 .headerInner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 10px var(--gutter);
+  padding: 12px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,10 +44,30 @@
 }
 
 .brand {
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text);
   text-decoration: none;
-  white-space: nowrap;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--gradient);
+  color: #0b0d14;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.brandText {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .nav {
@@ -53,19 +75,39 @@
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 4px 16px;
+  align-items: center;
+  gap: 4px 18px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .nav a {
   color: var(--text-muted);
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 .nav a:hover {
   color: var(--text);
+}
+
+.nav .navGithub {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+@media (max-width: 520px) {
+  .brandText {
+    display: none;
+  }
+
+  .nav {
+    gap: 4px 12px;
+    font-size: 0.8rem;
+  }
 }
 
 .main {
@@ -73,7 +115,7 @@
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--gutter) 64px;
+  padding: 0 var(--gutter) 96px;
 }
 
 .main:focus {
@@ -82,8 +124,17 @@
 
 .footer {
   border-top: 1px solid var(--border);
-  padding: 24px var(--gutter);
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  padding: 28px var(--gutter);
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.footerInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
 }

@@ -26,8 +26,55 @@ export type Fact = {
   value: string
 }
 
+/** 構成図の箱。x・y は箱の中心（Diagram の width・height の座標） */
+export type DiagramNode = {
+  id: string
+  label: string
+  sub?: string
+  x: number
+  y: number
+  kind: 'client' | 'edge' | 'compute' | 'data' | 'external'
+}
+
+export type DiagramEdge = {
+  from: string
+  to: string
+  label?: string
+  /** 点線（秘密の値の読み込み・ブラウザと S3 の直接のやり取りなど） */
+  dashed?: boolean
+  /** 下を回して描く（間の箱を避ける） */
+  below?: boolean
+  /** 上を回して描く（間の箱を避ける） */
+  above?: boolean
+}
+
+/** AWS・EC2 などの囲み */
+export type DiagramGroup = {
+  label: string
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+export type Diagram = {
+  width: number
+  height: number
+  nodes: DiagramNode[]
+  edges: DiagramEdge[]
+  groups: DiagramGroup[]
+}
+
+export type TestCounts = {
+  api: number
+  ui: number
+  e2e: number
+}
+
 export type AppEntry = {
   id: string
+  /** カードの光などの飾りに使う色 */
+  accent: string
   name: string
   /** 「Slack 風のチャット」のような一言 */
   kind: string
@@ -41,6 +88,10 @@ export type AppEntry = {
   highlights: Highlight[]
   architecture: string
   stack: Fact[]
+  /** 公開環境の構成図（各リポジトリのインフラ設計書・公開環境の図を簡単にしたもの） */
+  diagram: Diagram
+  /** 受け入れのときの自動テストの件数（検収書） */
+  tests?: TestCounts
   acceptance?: {
     date: string
     facts: Fact[]
@@ -87,6 +138,7 @@ const FULL_DOCS: DocLink[] = [
 export const APPS: AppEntry[] = [
   {
     id: 'raisechat',
+    accent: '#8b7cf6',
     name: 'RaiseChat',
     kind: 'Slack 風のチャット',
     summary:
@@ -142,6 +194,30 @@ export const APPS: AppEntry[] = [
       { label: '公開', value: 'AWS（CloudFront・ALB・ECS Fargate・RDS・S3）を Terraform で作る' },
       { label: 'CI・CD', value: 'GitHub Actions（テスト・lint・E2E・自動反映）、Claude Code による PR の自動レビュー' },
     ],
+    diagram: {
+      width: 860,
+      height: 330,
+      groups: [{ label: 'AWS', x: 160, y: 14, w: 692, h: 300 }],
+      nodes: [
+        { id: 'browser', label: 'ブラウザ', sub: 'React 19', x: 76, y: 160, kind: 'client' },
+        { id: 'cf', label: 'CloudFront', sub: 'HTTPS', x: 250, y: 160, kind: 'edge' },
+        { id: 'web', label: 'S3', sub: '画面のビルド', x: 420, y: 66, kind: 'data' },
+        { id: 'alb', label: 'ALB', sub: '/api/*', x: 420, y: 160, kind: 'edge' },
+        { id: 'app', label: 'ECS Fargate', sub: 'Spring Boot・STOMP', x: 594, y: 160, kind: 'compute' },
+        { id: 'rds', label: 'RDS', sub: 'PostgreSQL 17', x: 770, y: 160, kind: 'data' },
+        { id: 'files', label: 'S3', sub: '添付（非公開）', x: 594, y: 262, kind: 'data' },
+      ],
+      edges: [
+        { from: 'browser', to: 'cf' },
+        { from: 'cf', to: 'web' },
+        { from: 'cf', to: 'alb' },
+        { from: 'alb', to: 'app' },
+        { from: 'app', to: 'rds' },
+        { from: 'app', to: 'files' },
+        { from: 'browser', to: 'files', label: '署名付き URL', dashed: true, below: true },
+      ],
+    },
+    tests: { api: 566, ui: 355, e2e: 113 },
     acceptance: {
       date: '2026-11-19',
       facts: [
@@ -157,6 +233,7 @@ export const APPS: AppEntry[] = [
   },
   {
     id: 'raise-timeline',
+    accent: '#38bdf8',
     name: 'Raise timeline',
     kind: 'X 風のタイムライン型 SNS',
     summary:
@@ -199,6 +276,30 @@ export const APPS: AppEntry[] = [
       { label: '公開', value: 'AWS（CloudFront・ALB・ECS Fargate・ECR・RDS・S3・Parameter Store・CloudWatch）を Terraform で作る' },
       { label: 'CI', value: 'GitHub Actions（PR ごとに画面・API・Terraform のチェックとテスト）' },
     ],
+    diagram: {
+      width: 860,
+      height: 330,
+      groups: [{ label: 'AWS', x: 160, y: 14, w: 692, h: 300 }],
+      nodes: [
+        { id: 'browser', label: 'ブラウザ', sub: 'React 19', x: 76, y: 160, kind: 'client' },
+        { id: 'cf', label: 'CloudFront', sub: 'HTTPS', x: 250, y: 160, kind: 'edge' },
+        { id: 'web', label: 'S3', sub: '画面のビルド', x: 420, y: 66, kind: 'data' },
+        { id: 'alb', label: 'ALB', sub: '/api/*', x: 420, y: 160, kind: 'edge' },
+        { id: 'app', label: 'ECS Fargate', sub: 'Spring Boot', x: 594, y: 160, kind: 'compute' },
+        { id: 'rds', label: 'RDS', sub: 'PostgreSQL 17', x: 770, y: 160, kind: 'data' },
+        { id: 'files', label: 'S3', sub: '画像（非公開）', x: 594, y: 262, kind: 'data' },
+      ],
+      edges: [
+        { from: 'browser', to: 'cf' },
+        { from: 'cf', to: 'web' },
+        { from: 'cf', to: 'alb' },
+        { from: 'alb', to: 'app' },
+        { from: 'app', to: 'rds' },
+        { from: 'app', to: 'files' },
+        { from: 'browser', to: 'files', label: '署名付き URL', dashed: true, below: true },
+      ],
+    },
+    tests: { api: 551, ui: 331, e2e: 85 },
     acceptance: {
       date: '2026-11-01',
       facts: [
@@ -217,6 +318,7 @@ export const APPS: AppEntry[] = [
   },
   {
     id: 'booklog',
+    accent: '#f5a524',
     name: 'BookLog',
     kind: '読書記録・レビュー共有',
     summary:
@@ -259,6 +361,32 @@ export const APPS: AppEntry[] = [
       { label: 'テスト', value: 'JUnit・Testcontainers・Vitest・Playwright（E2E）・k6（性能）' },
       { label: '公開', value: 'AWS（CloudFront・ECS Fargate・RDS・S3）を Terraform で作る' },
     ],
+    diagram: {
+      width: 1040,
+      height: 330,
+      groups: [{ label: 'AWS', x: 160, y: 14, w: 692, h: 300 }],
+      nodes: [
+        { id: 'browser', label: 'ブラウザ', sub: 'React', x: 76, y: 160, kind: 'client' },
+        { id: 'cf', label: 'CloudFront', sub: 'HTTPS', x: 250, y: 160, kind: 'edge' },
+        { id: 'web', label: 'S3', sub: '画面のビルド', x: 420, y: 66, kind: 'data' },
+        { id: 'alb', label: 'ALB', sub: '/api/*', x: 420, y: 160, kind: 'edge' },
+        { id: 'app', label: 'ECS Fargate', sub: 'Spring Boot', x: 594, y: 160, kind: 'compute' },
+        { id: 'rds', label: 'RDS', sub: 'PostgreSQL', x: 770, y: 160, kind: 'data' },
+        { id: 'files', label: 'S3', sub: '写真（非公開）', x: 594, y: 262, kind: 'data' },
+        { id: 'books', label: 'Google Books', sub: '外部 API', x: 958, y: 66, kind: 'external' },
+      ],
+      edges: [
+        { from: 'browser', to: 'cf' },
+        { from: 'cf', to: 'web' },
+        { from: 'cf', to: 'alb' },
+        { from: 'alb', to: 'app' },
+        { from: 'app', to: 'rds' },
+        { from: 'app', to: 'files' },
+        { from: 'app', to: 'books', label: 'API キーつき', dashed: true, above: true },
+        { from: 'browser', to: 'files', label: '署名付き URL', dashed: true, below: true },
+      ],
+    },
+    tests: { api: 537, ui: 279, e2e: 138 },
     acceptance: {
       date: '2026-11-07',
       facts: [
@@ -274,6 +402,7 @@ export const APPS: AppEntry[] = [
   },
   {
     id: 'kadai',
+    accent: '#34d399',
     name: 'kadai',
     kind: 'Trello 風のタスク管理',
     summary:
@@ -315,6 +444,31 @@ export const APPS: AppEntry[] = [
       { label: 'テスト', value: 'JUnit 5・Testcontainers・Vitest・Playwright、oxlint・spring-javaformat・SpotBugs・tflint' },
       { label: '公開', value: 'AWS（CloudFront・EC2・RDS・Secrets Manager・EventBridge Scheduler）を Terraform で作る' },
     ],
+    diagram: {
+      width: 860,
+      height: 300,
+      groups: [
+        { label: 'AWS', x: 160, y: 14, w: 692, h: 272 },
+        { label: 'EC2', x: 334, y: 46, w: 346, h: 220 },
+      ],
+      nodes: [
+        { id: 'browser', label: 'ブラウザ', sub: 'React 19', x: 76, y: 150, kind: 'client' },
+        { id: 'cf', label: 'CloudFront', sub: 'HTTPS', x: 250, y: 150, kind: 'edge' },
+        { id: 'nginx', label: 'nginx', sub: '振り分け', x: 420, y: 150, kind: 'edge' },
+        { id: 'app', label: 'Spring Boot', sub: '/api/*', x: 594, y: 100, kind: 'compute' },
+        { id: 'www', label: '画面', sub: 'React のビルド', x: 594, y: 214, kind: 'data' },
+        { id: 'rds', label: 'RDS', sub: 'PostgreSQL 17', x: 770, y: 100, kind: 'data' },
+        { id: 'sm', label: 'Secrets Manager', sub: 'DB の鍵', x: 770, y: 214, kind: 'data' },
+      ],
+      edges: [
+        { from: 'browser', to: 'cf' },
+        { from: 'cf', to: 'nginx' },
+        { from: 'nginx', to: 'app' },
+        { from: 'nginx', to: 'www' },
+        { from: 'app', to: 'rds' },
+        { from: 'app', to: 'sm', dashed: true },
+      ],
+    },
     docs: [
       { label: '要件定義書', path: 'docs/要件定義書.md' },
       { label: '公開環境', path: 'docs/公開環境.md' },
@@ -328,6 +482,7 @@ export const APPS: AppEntry[] = [
   },
   {
     id: 'events',
+    accent: '#f472b6',
     name: 'events',
     kind: 'イベント・予定管理',
     summary:
@@ -366,6 +521,29 @@ export const APPS: AppEntry[] = [
       { label: '公開', value: 'AWS（CloudFront・EC2・RDS・Secrets Manager・EventBridge Scheduler）・Terraform・nginx' },
       { label: 'CI', value: 'GitHub Actions（書式・lint・型チェック・テスト・ビルド・E2E・Terraform）' },
     ],
+    diagram: {
+      width: 860,
+      height: 300,
+      groups: [
+        { label: 'AWS', x: 160, y: 14, w: 692, h: 272 },
+        { label: 'EC2', x: 334, y: 46, w: 346, h: 170 },
+      ],
+      nodes: [
+        { id: 'browser', label: 'ブラウザ', sub: 'React 19', x: 76, y: 130, kind: 'client' },
+        { id: 'cf', label: 'CloudFront', sub: 'HTTPS', x: 250, y: 130, kind: 'edge' },
+        { id: 'nginx', label: 'nginx', sub: ':80', x: 420, y: 130, kind: 'edge' },
+        { id: 'app', label: 'Next.js', sub: '画面と API', x: 594, y: 130, kind: 'compute' },
+        { id: 'rds', label: 'RDS', sub: 'MySQL 8.4', x: 770, y: 130, kind: 'data' },
+        { id: 'sm', label: 'Secrets Manager', sub: 'DB の鍵', x: 770, y: 244, kind: 'data' },
+      ],
+      edges: [
+        { from: 'browser', to: 'cf' },
+        { from: 'cf', to: 'nginx' },
+        { from: 'nginx', to: 'app' },
+        { from: 'app', to: 'rds' },
+        { from: 'app', to: 'sm', dashed: true },
+      ],
+    },
     docs: [
       { label: '要件定義書', path: 'docs/要件定義書.md' },
       { label: '公開環境', path: 'docs/公開環境.md' },
