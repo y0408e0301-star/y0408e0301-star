@@ -10,17 +10,22 @@ export default function App() {
   const { pathname, hash } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
 
+  const lastPathname = useRef<string | null>(null)
+
   // URL の # の後ろは画面の切り替えに使うので（main.tsx）、ページ内の見出しへの移動は
-  // 「#/#apps」の 2 つ目の # を見て行う。ページ（pathname）が変わったら先頭から見せ、絞り込みで ? だけが変わったときは動かさない
+  // 「#/#apps」の 2 つ目の # を見て行う。
+  // - 見出しの指定があれば、そこへ移る
+  // - ページ（pathname）が変わったときだけ先頭から見せる
+  // - 絞り込みで ? だけが変わり、見出しの指定が消えたときは動かさない
   useEffect(() => {
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    const pageChanged = lastPathname.current !== pathname
+    lastPathname.current = pathname
+    const target = hash ? document.getElementById(decodeHash(hash)) : null
     if (target) {
       target.scrollIntoView()
-    } else {
+    } else if (pageChanged) {
       window.scrollTo(0, 0)
     }
-    // pathname は中で使わないが、ページが変わったときに動かすために依存に入れる
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [pathname, hash])
 
   return (
@@ -78,4 +83,13 @@ export default function App() {
       </footer>
     </div>
   )
+}
+
+/** 「#apps」から「apps」を取り出す。壊れた文字列（#% など）なら空にして、画面を落とさない */
+function decodeHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1))
+  } catch {
+    return ''
+  }
 }
