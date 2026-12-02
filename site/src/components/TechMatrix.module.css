@@ -1,0 +1,107 @@
+.wrap {
+  /* 中の読み上げ用の文字（position: absolute）を、この枠の中に置く */
+  position: relative;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table th,
+.table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface);
+}
+
+.table tbody th {
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.appHead {
+  font-weight: 600;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.appDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.techLink {
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.techLink:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+.on,
+.off {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.off {
+  width: 5px;
+  height: 5px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.countHead {
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.count {
+  position: relative;
+  width: 90px;
+  text-align: left !important;
+}
+
+.countBar {
+  display: inline-block;
+  height: 4px;
+  max-width: 48px;
+  border-radius: 2px;
+  background: var(--gradient);
+  vertical-align: middle;
+}
+
+.countValue {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}

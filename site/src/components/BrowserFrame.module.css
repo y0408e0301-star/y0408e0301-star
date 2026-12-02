@@ -1,0 +1,53 @@
+.frame {
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: #141824;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: #191d2a;
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.address {
+  flex: 1;
+  max-width: 60%;
+  margin: 0 auto;
+  padding: 1px 10px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  background: #fff;
+}
+
+.content img {
+  width: 100%;
+}
