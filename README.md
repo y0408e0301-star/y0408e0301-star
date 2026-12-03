@@ -22,6 +22,8 @@ Web アプリを、要件定義・設計・実装・テスト・AWS への公開
 
 ワークスペースの中のチャンネルとダイレクトメッセージで、テキスト・画像・動画をリアルタイムにやり取りします。
 
+<img src="https://raw.githubusercontent.com/y0408e0301-star/raisechat/main/docs/images/demo.gif" alt="RaiseChat でメンションを付けて送り、相手の返事がリアルタイムに届き、リアクションとスレッドで返す様子" width="640">
+
 - 招待リンクでの参加、公開・プライベートのチャンネル、スレッド、リアクション、メンション
 - WebSocket（STOMP）でのリアルタイム配信と未読・通知、ブラウザから S3 への直接アップロード
 - 日本語の部分一致検索（PostgreSQL の pg_bigm）
@@ -41,6 +43,8 @@ Web アプリを、要件定義・設計・実装・テスト・AWS への公開
 ### [BookLog](https://github.com/y0408e0301-star/booklog) — 読書記録アプリ
 
 ISBN か書名で本を探し、星・感想・写真でレビューを書いて共有します。「読みたい・読書中・読了」の本棚、フォロー、コメントもあります。
+
+<img src="https://raw.githubusercontent.com/y0408e0301-star/booklog/main/docs/images/demo.gif" alt="BookLog で本を探してレビューを書き、ほかの人のレビューにコメントする様子" width="640">
 
 - Google Books API から本の情報を取り込む（E2E では偽物の API に差し替えて安定させる）
 - 技術：Java 21・Spring Boot・React・TypeScript・PostgreSQL・Terraform（AWS）・Playwright・k6

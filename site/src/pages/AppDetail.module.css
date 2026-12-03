@@ -143,6 +143,16 @@
   padding-top: 88px;
 }
 
+.demo figure {
+  margin: 0;
+}
+
+.demo figcaption {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .sectionHead {
   margin-bottom: 20px;
 }

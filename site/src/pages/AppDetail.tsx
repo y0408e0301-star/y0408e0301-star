@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { asset } from '../asset.ts'
 import ArchitectureDiagram from '../components/ArchitectureDiagram.tsx'
 import BrowserFrame from '../components/BrowserFrame.tsx'
+import DemoVideo from '../components/DemoVideo.tsx'
 import Reveal from '../components/Reveal.tsx'
 import { APPS, docUrl, findApp } from '../data/apps.ts'
 import styles from './AppDetail.module.css'
@@ -75,6 +76,17 @@ export default function AppDetail() {
             </a>
           </BrowserFrame>
         </Reveal>
+      )}
+
+      {app.video && (
+        <section aria-labelledby="demo-title" className={styles.section}>
+          <SectionTitle id="demo-title" label="Demo">
+            操作の動画
+          </SectionTitle>
+          <Reveal className={styles.demo}>
+            <DemoVideo video={app.video} label={`${app.name}を操作している動画`} />
+          </Reveal>
+        </section>
       )}
 
       {app.acceptance && (

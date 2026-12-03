@@ -10,6 +10,16 @@ export type Screenshot = {
   narrow?: boolean
 }
 
+/** 操作の録画（MP4）。アプリのページで出す */
+export type DemoVideo = {
+  /** public/images からのパス */
+  src: string
+  /** 動画で見せる操作の流れ。動画を見られない人にも伝わるように、文で書く */
+  description: string
+  /** 長さ（秒）の目安 */
+  seconds: number
+}
+
 export type Highlight = {
   title: string
   body: string
@@ -99,6 +109,7 @@ export type AppEntry = {
   }
   docs: DocLink[]
   screenshots: Screenshot[]
+  video?: DemoVideo
 }
 
 /** 一覧の絞り込みに出す技術。並びはこの順 */
@@ -229,7 +240,16 @@ export const APPS: AppEntry[] = [
       note: '性能は一部の条件（50 人の負荷）で目標を少し超えました。原因の検索の索引は後で直しましたが、公開先での測り直しはしていません。',
     },
     docs: FULL_DOCS,
-    screenshots: [],
+    screenshots: [
+      { src: 'images/raisechat-channel.png', alt: '左にチャンネルと DM の一覧、右に画像つきのメッセージ・リアクション・メンションが並ぶチャンネル画面', caption: 'チャンネル' },
+      { src: 'images/raisechat-thread.png', alt: '画像の投稿に 3 件の返信が並ぶスレッドのパネル', caption: 'スレッド' },
+      { src: 'images/raisechat-channel-mobile.png', alt: 'スマートフォン幅のチャンネル画面', caption: 'スマートフォン', narrow: true },
+    ],
+    video: {
+      src: 'images/raisechat-demo.mp4',
+      description: 'メンションを付けてメッセージを送ると、相手の返事がリアルタイムに届く。リアクションを付け、スレッドで返信し、届いた DM に返す。',
+      seconds: 30,
+    },
   },
   {
     id: 'raise-timeline',
@@ -398,7 +418,17 @@ export const APPS: AppEntry[] = [
       ],
     },
     docs: FULL_DOCS,
-    screenshots: [],
+    screenshots: [
+      { src: 'images/booklog-timeline.png', alt: 'フォローした人のレビューが、本の表紙・星・感想・写真とともに並ぶタイムライン', caption: 'タイムライン' },
+      { src: 'images/booklog-book.png', alt: '表紙・平均の星・紹介文・読書ステータスのボタンと、レビューの一覧が並ぶ本のページ', caption: '本のページ' },
+      { src: 'images/booklog-bookshelf.png', alt: 'プロフィールの本棚。読了の本が表紙で並ぶ', caption: '本棚' },
+      { src: 'images/booklog-timeline-mobile.png', alt: 'スマートフォン幅のタイムライン', caption: 'スマートフォン', narrow: true },
+    ],
+    video: {
+      src: 'images/booklog-demo.mp4',
+      description: '書名で本を探して 1 冊を開き、星 5 つと感想でレビューを書く。タイムラインからほかの人のレビューを開き、コメントする。',
+      seconds: 25,
+    },
   },
   {
     id: 'kadai',
