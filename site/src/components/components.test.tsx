@@ -1,8 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { APPS, findApp } from '../data/apps.ts'
 import ArchitectureDiagram from './ArchitectureDiagram.tsx'
+import DemoVideo from './DemoVideo.tsx'
 import TechMatrix from './TechMatrix.tsx'
 import TestChart from './TestChart.tsx'
 
@@ -46,5 +47,33 @@ describe('構成図', () => {
         expect(ids.has(edge.from) && ids.has(edge.to), `${app.name} の ${edge.from} → ${edge.to}`).toBe(true)
       }
     }
+  })
+})
+
+// OS の「動きを減らす」設定を決める（jsdom には matchMedia がないので、差し替える）
+const setReducedMotion = (reduce: boolean) => vi.stubGlobal('matchMedia', () => ({ matches: reduce }))
+
+describe('操作の動画', () => {
+  const video = { src: 'images/demo.mp4', description: '本を探してレビューを書く。', seconds: 25 }
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('ふだんは音なしで自動で再生する', () => {
+    setReducedMotion(false)
+    render(<DemoVideo video={video} label="動画" />)
+
+    const element = screen.getByLabelText<HTMLVideoElement>('動画')
+    expect(element.autoplay).toBe(true)
+    expect(element.muted).toBe(true)
+    expect(element).toHaveAccessibleDescription('本を探してレビューを書く。（約 25 秒・音なし）')
+  })
+
+  it('動きを減らす設定（OS）では自動で再生しない', () => {
+    setReducedMotion(true)
+    render(<DemoVideo video={video} label="動画" />)
+
+    const element = screen.getByLabelText<HTMLVideoElement>('動画')
+    expect(element.autoplay).toBe(false)
+    expect(element).toHaveAttribute('controls')
   })
 })

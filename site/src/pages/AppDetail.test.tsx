@@ -21,6 +21,23 @@ describe('アプリの詳しいページ', () => {
     expect(document.title).toBe('BookLog｜ポートフォリオ')
   })
 
+  it('画面の画像と、操作の動画を、流れを書いた文と一緒に出す', () => {
+    renderAt('/apps/raisechat')
+
+    expect(screen.getByRole('img', { name: /スレッドのパネル/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '操作の動画' })).toBeInTheDocument()
+    const video = screen.getByLabelText('RaiseChatを操作している動画')
+    expect(video).toHaveAttribute('src', '/images/raisechat-demo.mp4')
+    expect(video).toHaveAccessibleDescription(/相手の返事がリアルタイムに届く/)
+    expect(video).toHaveProperty('muted', true)
+  })
+
+  it('動画のないアプリには、操作の動画の欄を出さない', () => {
+    renderAt('/apps/events')
+
+    expect(screen.queryByRole('heading', { name: '操作の動画' })).not.toBeInTheDocument()
+  })
+
   it('検収書のないアプリには、受け入れの結果と検収書へのボタンを出さない', () => {
     renderAt('/apps/kadai')
 
